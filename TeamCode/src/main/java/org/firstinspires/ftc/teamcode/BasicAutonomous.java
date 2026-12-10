@@ -12,7 +12,7 @@ public class BasicAutonomous extends LinearOpMode {
     DcMotor motorLeft;
     DcMotor motorRight;
 
-    double power = 0.3;
+    final double power = 0.4;
 
     @Override
     public void runOpMode() {
@@ -23,17 +23,23 @@ public class BasicAutonomous extends LinearOpMode {
         motorLeftback = hardwareMap.get(DcMotor.class, "leftBack");
         motorRightback = hardwareMap.get(DcMotor.class, "rightBack");
 
-        motorRight.setDirection(DcMotor.Direction.REVERSE);
+        motorLeft.setDirection(DcMotor.Direction.FORWARD);
+        motorLeftback.setDirection(DcMotor.Direction.FORWARD);
+        motorRight.setDirection(DcMotor.Direction.FORWARD);
         motorRightback.setDirection(DcMotor.Direction.REVERSE);
 
         waitForStart();
 
-        motorLeft.setPower(power);
-        motorLeftback.setPower(power);
-
-        motorRight.setPower(power);
         motorRightback.setPower(power);
-
+        motorLeftback.setPower(power);
+        motorLeft.setPower(power);
+        motorRight.setPower(power);
+        sleep(1000);
+        motorLeft.setPower(1);
+        motorRight.setPower(-1);
+        motorRightback.setPower(1);
+//front right go back front left go forwards back right go forwards back left go backwards
+        motorLeftback.setPower(-1);
         sleep(1000);
 
         motorLeft.setPower(0);
@@ -44,4 +50,19 @@ public class BasicAutonomous extends LinearOpMode {
     }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
