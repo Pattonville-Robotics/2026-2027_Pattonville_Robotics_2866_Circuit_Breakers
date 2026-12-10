@@ -116,31 +116,32 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         waitForStart();
         runtime.reset();
 
+        TurnedAxisManager manager = new TurnedAxisManager();
+        TurnedAxisFunction rotate = (double[] coordinates) -> new double[] {
+                coordinates[0]*Math.cos(-Math.PI/4) - coordinates[1]*Math.sin(-Math.PI/4),
+                coordinates[0]*Math.sin(-Math.PI/4) + coordinates[1]*Math.cos(-Math.PI/4),
+                coordinates[2]*Math.sin(-Math.PI/4) + coordinates[3]*Math.cos(-Math.PI/4),
+                coordinates[2]*Math.cos(-Math.PI/4) - coordinates[3]*Math.sin(-Math.PI/4)
+        };
+        manager.add(rotate);
+        TurnedAxisFunction squareFit = (double[] coordinates) -> new double[] {
+                (coordinates[0]==0) ? 0 : coordinates[0]*Math.abs((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2))),
+                (coordinates[1]==0) ? 0 : coordinates[1]*Math.abs((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2))),
+                (coordinates[2]==0) ? 0 : coordinates[2]*Math.abs((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2))),
+                (coordinates[3]==0) ? 0 : coordinates[3]*Math.abs((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2))),
+        };
+        manager.add(squareFit);
+        TurnedAxisFunction squeeze = (double[] coordinates) -> Arrays.stream(coordinates)
+                .map(coordinate -> ((coordinate>0.05 || coordinate<-0.05) ? coordinate : 0.0))
+                .toArray();
+        manager.add(squeeze);
+        TurnedAxisFunction squarer = (double[] coordinates) -> Arrays.stream(coordinates)
+                .map(coordinate -> Math.pow(coordinate, 2)*Math.signum(coordinate))
+                .toArray();
+        manager.add(squarer);
+
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
-
-            TurnedAxisFunction identity = (double[] coordinates) -> coordinates;
-            TurnedAxisFunction rotate = (double[] coordinates) -> new double[] {
-                    coordinates[0]*Math.cos(-Math.PI/4) - coordinates[1]*Math.sin(-Math.PI/4),
-                    coordinates[0]*Math.sin(-Math.PI/4) + coordinates[1]*Math.cos(-Math.PI/4),
-                    coordinates[2]*Math.sin(-Math.PI/4) + coordinates[3]*Math.cos(-Math.PI/4),
-                    coordinates[2]*Math.cos(-Math.PI/4) - coordinates[3]*Math.sin(-Math.PI/4)
-            };
-            TurnedAxisFunction squareFit = (double[] coordinates) -> new double[] {
-                    (coordinates[0]==0) ? 0 : coordinates[0]*Math.abs(((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2)))),
-                    (coordinates[1]==0) ? 0 : coordinates[1]*Math.abs(((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2)))),
-                    (coordinates[2]==0) ? 0 : coordinates[2]*Math.abs(((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2)))),
-                    (coordinates[3]==0) ? 0 : coordinates[3]*Math.abs(((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2)))),
-            };
-            TurnedAxisFunction squeeze = (double[] coordinates) -> Arrays.stream(coordinates)
-                    .map(coordinate -> ((coordinate>0.05) ? coordinate : 0.0))
-                    .toArray();
-            TurnedAxisFunction squarer = (double[] coordinates) -> Arrays.stream(coordinates)
-                    .map(coordinate -> Math.pow(coordinate, 2))
-                    .toArray();
-
-            double[] inputCoordinates = new double[] {gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.right_stick_x, gamepad1. right_stick_y};
-            double[] outputCoordinates = squarer.method(squeeze.method(squareFit.method(rotate.method(identity.method(inputCoordinates)))));
 
             double intakePower = gamepad1.b ? 1.0 : 0.0;  // B gamepad
             //gamepad1.y,gamepad1.b,gamepad1.a,gamepad1.x
@@ -176,6 +177,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 big.setPower(0.0);
                 tiny.setPower(0.0);
             }
+
+            double[] outputCoordinates = manager.compute(new double[] {gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.right_stick_x, gamepad1. right_stick_y});
             frontLeftDrive.setPower(outputCoordinates[0]);
             backLeftDrive.setPower(outputCoordinates[1]);
             frontRightDrive.setPower(outputCoordinates[2]);
