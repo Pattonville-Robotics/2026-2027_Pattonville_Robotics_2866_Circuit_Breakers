@@ -12,7 +12,7 @@ public class BasicAutonomous extends LinearOpMode {
     DcMotor motorLeft;
     DcMotor motorRight;
 
-    double power = 0.3;
+    final double power = 0.4;
 
     @Override
     public void runOpMode() {
@@ -28,11 +28,15 @@ public class BasicAutonomous extends LinearOpMode {
 
         waitForStart();
 
-        motorLeft.setPower(power);
-        motorLeftback.setPower(power);
 
-        motorRight.setPower(power);
-        motorRightback.setPower(power);
+        for (int count = 0; count < 10; count++) {
+            motorLeft.setPower(power);
+            motorRight.setPower(power);
+        }
+        motorLeft.setPower(0);
+        motorRight.setPower(1.5);
+
+
 
         sleep(1000);
 
