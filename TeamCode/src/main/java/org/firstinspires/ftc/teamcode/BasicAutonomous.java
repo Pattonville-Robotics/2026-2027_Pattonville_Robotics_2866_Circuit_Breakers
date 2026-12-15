@@ -48,7 +48,9 @@ public class BasicAutonomous extends LinearOpMode {
         sleep(1000);
         frontLeftDrive.setPower(-1);
         frontRightDrive.setPower(1);
-
+        backRightDrive.setPower(-1);
+        backLeftDrive.setPower(1);
+        sleep(1000);
 
 
         frontLeftDrive.setPower(0);
