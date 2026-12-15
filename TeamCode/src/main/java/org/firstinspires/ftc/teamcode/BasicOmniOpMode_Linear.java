@@ -104,10 +104,10 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         // when you first test your robot, push the left joystick forward and observe the direction the wheels turn.
         // Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward
         // Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.
-        frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
-        backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
-        frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        backRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
+        backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -146,8 +146,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             //gamepad1.y,gamepad1.b,gamepad1.a,gamepad1.x
             if (gamepad1.y) {
                 band.setPower(0);
-                tiny.setPower(.70);
-                big.setPower(.70);
+                tiny.setPower(.35);
+                big.setPower(.35);
             }
             if (gamepad1.b) {
                 band.setPower(.20);
@@ -156,8 +156,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             }
             if (gamepad1.a) {
                 band.setPower(0);
-                big.setPower(-.70);
-                tiny.setPower(-.70);
+                big.setPower(-.35);
+                tiny.setPower(-.35);
             }
             if (gamepad1.x) {
                 band.setPower(.20);
