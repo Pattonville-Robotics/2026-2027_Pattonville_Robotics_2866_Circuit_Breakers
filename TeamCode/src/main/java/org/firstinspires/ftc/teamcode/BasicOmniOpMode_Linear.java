@@ -64,11 +64,11 @@ import java.util.Arrays;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode: 2026 5 QOL 3", group="Linear OpMode")
+@TeleOp(name="Basic: Omni Linear OpMode: 2026 5 QOL 4", group="Linear OpMode")
 
 
 public class BasicOmniOpMode_Linear extends LinearOpMode {
- double power = 0;
+    double power = 0;
     // Declare OpMode members for each of the 4 motors.
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
@@ -126,15 +126,16 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         };
         manager.add(rotate);
         TurnedAxisFunction squareFit = (double[] coordinates) -> new double[] {
-                (coordinates[0]==0) ? 0 : coordinates[0]*Math.abs((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2))),
-                (coordinates[1]==0) ? 0 : coordinates[1]*Math.abs((coordinates[0]+coordinates[1])/Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2))),
-                (coordinates[2]==0) ? 0 : coordinates[2]*Math.abs((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2))),
-                (coordinates[3]==0) ? 0 : coordinates[3]*Math.abs((coordinates[2]+coordinates[3])/Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2)))
+                (coordinates[0]==0) ? 0 : coordinates[0] * (Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2)) / Math.max(Math.abs(coordinates[0]), Math.abs(coordinates[1]))),
+                (coordinates[1]==0) ? 0 : coordinates[1] * (Math.sqrt(Math.pow(coordinates[0], 2) + Math.pow(coordinates[1], 2)) / Math.max(Math.abs(coordinates[0]), Math.abs(coordinates[1]))),
+                (coordinates[2]==0) ? 0 : coordinates[2] * (Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2)) / Math.max(Math.abs(coordinates[2]), Math.abs(coordinates[3]))),
+                (coordinates[3]==0) ? 0 : coordinates[3] * (Math.sqrt(Math.pow(coordinates[2], 2) + Math.pow(coordinates[3], 2)) / Math.max(Math.abs(coordinates[2]), Math.abs(coordinates[3])))
         };
         manager.add(squareFit);
         TurnedAxisFunction squarer = (double[] coordinates) -> Arrays.stream(coordinates)
                 .map(coordinate -> Math.pow(coordinate, 2)*Math.signum(coordinate))
                 .toArray();
+        manager.add(squareFit);
 
         waitForStart();
         runtime.reset();
@@ -166,7 +167,6 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                tiny.setPower(power);
                telemetry.addData("power", power);
             }
-
 
             /*intake with dpad*/
             if (gamepad1.dpad_up) {
