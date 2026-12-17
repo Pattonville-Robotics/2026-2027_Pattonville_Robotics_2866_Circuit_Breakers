@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import java.util.ArrayList;
+
 public class TurnedAxisManager {
     ArrayList<TurnedAxisFunction> mappings;
     public TurnedAxisManager() {
@@ -16,5 +17,8 @@ public class TurnedAxisManager {
             coordinateList = layer.method(coordinateList);
         }
         return(coordinateList);
+    }
+    public double[] compute(double coord1, double coord2, double coord3, double coord4) {
+        return(compute(new double[] {coord1, coord2, coord3, coord4}));
     }
 }
