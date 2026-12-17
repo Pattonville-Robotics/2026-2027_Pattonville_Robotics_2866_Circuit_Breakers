@@ -108,6 +108,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.REVERSE);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        tiny.setDirection(DcMotor.Direction.REVERSE);
+        big.setDirection(DcMotor.Direction.REVERSE);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -159,8 +161,8 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 tiny.setPower(-.25);
             }
             if (gamepad1.xWasPressed()) {
-                power = power + .1;
-                big.setPower(power);
+                power = power - .1;
+                big.setPower(-power);
                tiny.setPower(power);
                telemetry.addData("power", power);
             }
