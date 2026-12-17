@@ -64,7 +64,7 @@ import java.util.Arrays;
  * Remove or comment out the @Disabled line to add this OpMode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Basic: Omni Linear OpMode: 2026 5 QOL 4", group="Linear OpMode")
+@TeleOp(name="Basic: Omni Linear OpMode: 2026 5 QOL 5", group="Linear OpMode")
 
 
 public class BasicOmniOpMode_Linear extends LinearOpMode {
