@@ -68,7 +68,7 @@ import java.util.Arrays;
 
 
 public class BasicOmniOpMode_Linear extends LinearOpMode {
-
+ double power = 0;
     // Declare OpMode members for each of the 4 motors.
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
@@ -158,11 +158,14 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 big.setPower(-.25);
                 tiny.setPower(-.25);
             }
-            if (gamepad1.x) {
-                band.setPower(.20);
-                big.setPower(0);
-                tiny.setPower(0);
+            if (gamepad1.xWasPressed()) {
+                power = power + .1;
+                big.setPower(power);
+               tiny.setPower(power);
+               telemetry.addData("power", power);
             }
+
+
             /*intake with dpad*/
             if (gamepad1.dpad_up) {
                 band.setPower(1.0);
